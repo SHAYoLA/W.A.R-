@@ -1,4 +1,5 @@
 class Game:
+    all_combatants = []
     def __init__(self, name):
         self.name = name 
        #Randomize the race the player gets     
@@ -16,3 +17,8 @@ class Battle_class:
 class HeroCombatant(Combatant):
     def __init__(self):
         super().__init__()
+
+@classmethod:
+    def combatant_moveset(cls):
+        for Combatant in Combatant.all_combatants:
+            
