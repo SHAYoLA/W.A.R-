@@ -13,4 +13,6 @@ class Battle_class:
         self.mage = mage
         self.ranger = ranger
 
-
+class HeroCombatant(Combatant):
+    def __init__(self):
+        super().__init__()
