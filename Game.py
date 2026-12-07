@@ -79,11 +79,12 @@ class VillainCombatant(Combatant):
 
 #These are the stories overall. The characters battle is more of a text based sim, this is the general plot line depending on what they get. The Game is rigged.
 #If player gets "Death of a Hero" they will not beat the villain no matter what
-        game = Game("W.A.R")
-        villain = VillainCombatant()
-        game.story_choices("Death of a Hero", f"There was once a mighty hero and their name was {player_name}. This persons face was never known to the world, and it never would be. It all started in the Capitol city, Lurk. There this {Villain.monster_name}, had caused so much despair that the people were at the point they'd had enough. Of course rather than taking up arms themselves they chose you, and well you truly were a strong contender, but as hard as you try, yo will never be enough. Forever irellevant, nobody can even remember your face, but it was enough to soe the seeds of a revolution, an age of rebbellion. Hero, you have died.")
-        game.story_choices("Falsify", f"I swear, there is just something off about it. Never before have I seen something so obviously a lie be accepted so easily. This is not a friend or foe situation when they have never been friend. Newarun has been infiltrated and it is so truly plain to see that this is the work of {Villain.monster_name} and I {battle_class_randomizer.battle_class}, {player_name} swear upon my life it is true. The moment I raise my weapon, I am an enemy of my 'Ally' and my nation. Yet I must, so I do. I know I was right, and now they do too, only as it burns to the ground. ")
-        game.story_choices("W.A.R", f"A glorious persuit I {battle_class_randomizer.battle_class}, {player_name} will venture through. Thats what I thought, but it only gets harder to bare, so I have decided I will be the sole decider of this war, everyone else will go home. I stare this {Villain.monster_name} down, and I know, It is What we Aren't Ready for. I step forward and battle my way through, eventually smiting my opposition. I am the victor of this battle and this war.")
-        player_battle_class = battle_class_randomizer()
-        player = Combatant(player_battle_class)
-        game.run_simulated_battle(player, villain, "W.A.R")
+game = Game("W.A.R")
+villain = VillainCombatant()
+player_battle_class = battle_class_randomizer()
+player = Combatant(player_battle_class)
+
+game.story_choices("Death of a Hero", f"There was once a mighty hero and their name was {player.player}. This persons face was never known to the world, and it never would be. It all started in the Capitol city, Lurk. There this {villain.monster_name}, had caused so much despair that the people were at the point they'd had enough. Of course rather than taking up arms themselves they chose you, and well you truly were a strong contender, but as hard as you try, yo will never be enough. Forever irellevant, nobody can even remember your face, but it was enough to soe the seeds of a revolution, an age of rebbellion. Hero, you have died.")
+game.story_choices("Falsify", f"I swear, there is just something off about it. Never before have I seen something so obviously a lie be accepted so easily. This is not a friend or foe situation when they have never been friend. Newarun has been infiltrated and it is so truly plain to see that this is the work of {villain.monster_name} and I {player.battle_class.player_is}, {player.player} swear upon my life it is true. The moment I raise my weapon, I am an enemy of my 'Ally' and my nation. Yet I must, so I do. I know I was right, and now they do too, only as it burns to the ground. ")
+game.story_choices("W.A.R", f"A glorious persuit I {player.battle_class.player_is}, {player.player} will venture through. Thats what I thought, but it only gets harder to bare, so I have decided I will be the sole decider of this war, everyone else will go home. I stare this {villain.monster_name} down, and I know, It is What we Aren't Ready for. I step forward and battle my way through, eventually smiting my opposition. I am the victor of this battle and this war.")
+game.run_simulated_battle(player, villain, "W.A.R")
