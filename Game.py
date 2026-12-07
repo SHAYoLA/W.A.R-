@@ -26,17 +26,31 @@ class Game:
 
             print(f"{villain.monster_name} chooses to {villain_move}")
 
-            if player_move == "Attack" and villain_move != "Shield": 
+            player_attack_landed = player_move == "Attack" and villain_move != "Shield"
+            villain_attack_landed = villain_move == "Attack" and player_move != "Shield"
+
+            if player_attack_landed:
                 print(f"{player.player} attacks {villain.monster_name}:")
-                break
-            elif villain_move == "Attack" and player_move != "Shield":
+                villain.attacks_received += 1
+            if villain_attack_landed:
                 print(f"{villain.monster_name} attacks {player.player}:")
-                break
-            elif player_move == "Dodge":
+                player.attacks_received += 1
+
+            if not player_attack_landed and not villain_attack_landed and player_move == "Dodge":
                 print(f"{player.player} dodges the attack!")
-            elif villain_move == "Dodge":
+            elif not player_attack_landed and not villain_attack_landed and villain_move == "Dodge":
                 print(f"{villain.monster_name} dodges the attack!")
-        print("the battle continues...\n")
+
+            player_lost = player.attacks_received > 3
+            villain_lost = villain.attacks_received > 3
+            if player_lost:
+                print(f"{player.player} has been defeated!")
+            if villain_lost:
+                print(f"{villain.monster_name} has been defeated!")
+            if player_lost or villain_lost:
+                break
+
+            print("the battle continues...\n")
 
 
 class Moveset:
@@ -52,6 +66,7 @@ class Combatant:
     def __init__(self, battle_class):
         self.player = input("What is the name of your player")
         self.battle_class = battle_class
+        self.attacks_received = 0
 
 
 class KnightBattleClass(BattleClass):
