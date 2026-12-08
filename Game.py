@@ -47,16 +47,7 @@ class Game:
             elif villain_move == "Dodge":
                 print(f"{villain.monster_name} dodges the attack!")
 
-            player_lost = player.attacks_received > 3
-            villain_lost = villain.attacks_received > 3
-            if player_lost:
-                print(f"{player.player} has been defeated!")
-            if villain_lost:
-                print(f"{villain.monster_name} has been defeated!")
-            if player_lost or villain_lost:
-                break
-
-            print("the battle continues...\n")
+        print("the battle continues...\n")
 
 
 class Moveset:
