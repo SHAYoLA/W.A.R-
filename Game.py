@@ -1,17 +1,20 @@
 import random
-
+# Game itself
 class Game:
+    #The combatants container
     all_combatants = []
-    def __init__(self, name):
-        self.name = name
+    # def __init__(self, name):
+    def __init__(self):
+        # self.name = name
         self.stories = {}
-
+    #Do you want to play as the hero who is never remembered the antihero, or the main story line
     def story_choices(self, title, story):
+        #Puts choice in so in this one it would put the player in the stories that are already created
         self.stories[title] = story.format(player=player)
         
 
 
-
+#The users choices are lister out as 1,2, or 3 and makes sure it starts as 1
     def user_story(self):
         titles = list(self.stories)
         for number, title in enumerate(titles, start=1):
